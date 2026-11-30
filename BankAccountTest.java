@@ -11,22 +11,38 @@ public class BankAccountTest {
         account.setAccountID(12345);
         account.setInterestRate(2.5);
 
-        // Deposit money
-        account.deposit(500.0);
-
-        System.out.println("Initial Account:");
+        System.out.println("\nTest 1: First Deposit");
+        account.deposit(200);
         account.displayAccount();
+       
+        System.out.println("\nTest 2: Normal Withdrawal");
+        account.processWithdrawal(50);
+        
+        System.out.println("Test 3: Exact Balance");
+        account.processWithdrawal(150);
 
-        // Normal withdrawal
-        account.processWithdrawal(200.0);
+        System.out.println("\nTest 4: First Overdraft");
+        account.processWithdrawal(100);
 
-        System.out.println("\nAfter Withdrawal:");
-        account.displayAccount();
+        System.out.println("\nTest 5: Second Overdraft");
+        account.processWithdrawal(50);
 
-        // Overdraft withdrawal
-        account.processWithdrawal(400.0);
+        System.out.println("\nTest 6: Invalid Withdrawal");
+        account.processWithdrawal(-20);
 
-        System.out.println("\nAfter Overdraft:");
+        System.out.println("\nTest 7: Zero Withdrawal");
+        account.processWithdrawal(0);
+
+        System.out.println("\nTest 8: Second Deposit");
+        account.deposit(100);
+
+        System.out.println("\nTest 9: Third Deposit and Double Withdrawal");
+        account.deposit(500);
+        account.processWithdrawal(200);
+        account.processWithdrawal(0);
+
+        System.out.println("\nAccount Summary");
         account.displayAccount();
     }
-}
+}    
+      
