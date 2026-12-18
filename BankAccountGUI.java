@@ -16,7 +16,7 @@ private JButton depositButton;
 private JButton withdrawButton;
 private JButton exitButton;
 
-private boolean balanceInitalized = false;
+private boolean balanceInitialized = false;
 
 public BankAccountGUI() {
     setTitle("Bank Application");
@@ -94,10 +94,10 @@ public BankAccountGUI() {
 
             if (e.getSource() == setBalanceButton) {
                 account.deposit(amount);
-                balanceInitalized = true;
+                balanceInitialized = true;
                 setBalanceButton.setEnabled(false);
 
-            } else if (!balanceInitalized) {
+            } else if (!balanceInitialized) {
                 JOptionPane.showMessageDialog(this,
                     "Please set the starting balance first.");
                 return;
