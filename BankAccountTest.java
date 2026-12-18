@@ -18,7 +18,7 @@ public class BankAccountTest {
         System.out.println("\nTest 2: Normal Withdrawal");
         account.processWithdrawal(50);
         
-        System.out.println("Test 3: Exact Balance");
+        System.out.println("\nTest 3: Exact Balance");
         account.processWithdrawal(150);
 
         System.out.println("\nTest 4: First Overdraft");
@@ -40,6 +40,12 @@ public class BankAccountTest {
         account.deposit(500);
         account.processWithdrawal(200);
         account.processWithdrawal(0);
+
+        System.out.println("\nTest 10: Zero Deposit");
+        account.deposit(0);
+
+        System.out.println("\nTest 11: Negative Deposit");
+        account.deposit(-100);
 
         System.out.println("\nAccount Summary");
         account.displayAccount();
